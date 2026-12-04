@@ -1,0 +1,82 @@
+/* Eterna Ingatlan – admin */
+:root { --et-c: #01b1d7; --et-d: #0b2a3a; }
+
+/* Űrlap */
+#eterna_photos, #eterna_data { margin-top: 18px; }
+#eterna_photos .postbox-header h2, #eterna_data .postbox-header h2 { font-size: 16px; }
+.et-help { color: #50575e; font-size: 13px; margin: 4px 0 0; }
+.et-req { color: #d63638; font-weight: 700; }
+.et-group { border-top: 1px solid #e2e4e7; padding: 14px 0 6px; }
+.et-group:first-child { border-top: 0; padding-top: 0; }
+.et-group h3 { margin: 4px 0 14px; font-size: 15px; color: var(--et-d); }
+.et-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px 22px; }
+.et-field label { display: block; font-weight: 600; margin-bottom: 5px; }
+.et-field input[type=text], .et-field select, .et-field textarea { width: 100%; max-width: 100%; min-height: 40px; font-size: 15px; }
+.et-field.et-wide { grid-column: 1 / -1; }
+.et-type-checkbox { display: flex; flex-direction: column; justify-content: center; }
+.et-check { font-weight: 500 !important; display: flex !important; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #dcdcde; border-radius: 6px; background: #f6f7f7; cursor: pointer; }
+.et-check input { margin: 0 !important; }
+.et-price-preview { display: block; color: #008a20; font-weight: 600; margin-top: 4px; }
+.et-map-wrap { margin-top: 16px; }
+#et-map { height: 340px; border-radius: 8px; border: 1px solid #dcdcde; z-index: 1; }
+.et-desc-title { font-size: 16px !important; padding: 18px 0 0 !important; color: var(--et-d); }
+.et-bottom-help { margin-top: 18px; padding: 12px 14px; background: #f0f6fc; border-left: 4px solid var(--et-c); }
+
+/* Galéria */
+.et-gallery { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; min-height: 10px; }
+.et-gallery li { position: relative; width: 120px; height: 90px; margin: 0; cursor: move; border-radius: 6px; overflow: hidden; border: 2px solid transparent; background: #f0f0f1; }
+.et-gallery li img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.et-gallery li.et-cover { border-color: var(--et-c); }
+.et-gallery li.et-cover::after { content: "Borítókép"; position: absolute; left: 0; bottom: 0; right: 0; background: var(--et-c); color: #fff; font-size: 11px; text-align: center; padding: 2px 0; }
+.et-gallery .et-remove { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(0,0,0,.65); color: #fff; font-size: 16px; line-height: 22px; cursor: pointer; padding: 0; }
+.et-gallery .et-remove:hover { background: #d63638; }
+.et-gallery .ui-sortable-placeholder { visibility: visible !important; border: 2px dashed var(--et-c); background: #f0fbfe; }
+
+/* Lista */
+.et-badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #e6f7fb; color: #046b82; white-space: nowrap; }
+.et-badge-foglalt { background: #fcf0d6; color: #8a5a00; }
+.et-badge-eladva, .et-badge-kiadva { background: #ececec; color: #50575e; }
+.et-badge-kiemelt { background: #fde8ec; color: #a1123b; }
+.column-et_kep { width: 84px; }
+
+/* Kezdőlap */
+#eterna_welcome .postbox-header h2 { font-size: 16px; }
+.et-dash-hello { font-size: 18px; margin: 4px 0 14px; }
+.et-dash-buttons { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.et-dash-btn { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid #dcdcde; border-radius: 10px; text-decoration: none; color: var(--et-d); background: #fff; transition: .15s; }
+.et-dash-btn:hover { border-color: var(--et-c); box-shadow: 0 4px 14px rgba(1,177,215,.15); color: var(--et-d); }
+.et-dash-btn .dashicons { font-size: 28px; width: 28px; height: 28px; color: var(--et-c); margin-bottom: 4px; }
+.et-dash-btn strong { font-size: 15px; }
+.et-dash-btn small { color: #646970; }
+.et-dash-btn.et-primary { background: var(--et-c); border-color: var(--et-c); color: #fff; }
+.et-dash-btn.et-primary .dashicons, .et-dash-btn.et-primary small { color: #fff; }
+#dashboard-widgets #eterna_welcome { grid-column: 1 / -1; }
+.index-php #dashboard-widgets #postbox-container-1 { width: 100% !important; }
+.index-php #dashboard-widgets #postbox-container-1 .empty-container { display: none; }
+#eterna_welcome { max-width: 1100px; }
+
+/* Hívólista */
+.et-calls-search { display: flex; gap: 10px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+.et-calls-search input[type=search] { font-size: 18px; padding: 8px 12px; min-width: 320px; border-radius: 8px; }
+.et-calls-box { background: #fff; border: 1px solid #dcdcde; border-radius: 10px; padding: 16px 18px; margin: 14px 0; max-width: 1100px; }
+.et-calls-box h2 { margin-top: 0; }
+.et-calls-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px 16px; align-items: end; }
+.et-calls-form label { display: block; font-weight: 600; margin-bottom: 4px; }
+.et-calls-form input, .et-calls-form select, .et-calls-form textarea { width: 100%; min-height: 38px; }
+.et-calls-form .et-wide { grid-column: 1 / -1; }
+.et-calls-table td, .et-calls-table th { vertical-align: middle; }
+.et-calls-table .et-phone { font-family: Consolas, Monaco, monospace; font-size: 14px; white-space: nowrap; }
+.et-calls-table .et-notes { color: #50575e; max-width: 420px; white-space: pre-line; font-size: 12px; }
+.et-st { display: inline-block; padding: 3px 9px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.et-st-uj { background: #e6f7fb; color: #046b82; }
+.et-st-nem_vette_fel { background: #f0f0f1; color: #50575e; }
+.et-st-visszahivando { background: #fcf0d6; color: #8a5a00; }
+.et-st-erdeklodik { background: #e7f6e9; color: #1e6b2a; }
+.et-st-idopont { background: #dff3e3; color: #0f5a1e; }
+.et-st-ugyfel { background: #d3eefa; color: #04506a; }
+.et-st-nem_erdekli { background: #fbeaea; color: #8a1f1f; }
+.et-st-ne_hivd { background: #3c434a; color: #fff; }
+.et-found { padding: 10px 14px; border-radius: 8px; margin: 10px 0; font-size: 14px; max-width: 1100px; }
+.et-found.et-yes { background: #fcf0d6; border-left: 4px solid #dba617; }
+.et-found.et-no { background: #e7f6e9; border-left: 4px solid #00a32a; }
+.et-due { color: #d63638; font-weight: 600; }
