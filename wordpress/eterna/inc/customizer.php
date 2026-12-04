@@ -181,6 +181,7 @@ function eterna_settings_page() {
 				array( admin_url( 'edit.php?post_type=page' ), 'dashicons-admin-page', 'Oldalak (Bemutatkozás, Kapcsolat…)' ),
 				array( admin_url( 'nav-menus.php' ), 'dashicons-menu', 'Menüpontok' ),
 				array( admin_url( 'edit.php?post_type=ingatlan' ), 'dashicons-building', 'Ingatlanok' ),
+				array( admin_url( 'edit-tags.php?taxonomy=et_cimke&post_type=ingatlan' ), 'dashicons-tag', 'Címkék (pl. CSOK Plusz)' ),
 				array( admin_url( 'users.php' ), 'dashicons-groups', 'Munkatársak (felhasználók)' ),
 				array( admin_url( 'customize.php?autofocus[control]=site_icon' ), 'dashicons-format-image', 'Böngészőfül ikon (favicon)' ),
 			);

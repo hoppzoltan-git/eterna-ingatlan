@@ -43,8 +43,13 @@ $view_url = function ( $v ) {
 			<form method="get" class="et-sort">
 				<?php
 				foreach ( $p as $k => $v ) {
-					if ( 'rendezes' !== $k && '' !== $v && 0 !== $v ) {
-						echo '<input type="hidden" name="' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '">';
+					if ( 'rendezes' === $k ) {
+						continue;
+					}
+					foreach ( (array) $v as $vv ) {
+						if ( '' !== $vv && 0 !== $vv ) {
+							echo '<input type="hidden" name="' . esc_attr( is_array( $v ) ? $k . '[]' : $k ) . '" value="' . esc_attr( $vv ) . '">';
+						}
 					}
 				}
 				if ( 'en' === eterna_lang() ) {

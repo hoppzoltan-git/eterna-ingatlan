@@ -20,7 +20,10 @@ function eterna_search_params() {
 		$v       = isset( $g[ $k ] ) && is_string( $g[ $k ] ) ? preg_replace( '/[^0-9]/', '', $g[ $k ] ) : '';
 		$p[ $k ] = '' === $v ? '' : (int) $v;
 	}
-	$p['csok'] = ! empty( $g['csok'] ) ? 1 : 0;
+	$p['cimke'] = array();
+	if ( isset( $g['cimke'] ) ) {
+		$p['cimke'] = array_values( array_filter( array_map( 'sanitize_title', (array) $g['cimke'] ) ) );
+	}
 	return $p;
 }
 
@@ -50,9 +53,6 @@ function eterna_build_meta_query( $p, $hide_closed = true ) {
 	if ( '' !== $p['szoba_min'] && $p['szoba_min'] > 0 ) {
 		$mq[] = array( 'key' => '_et_szobak', 'value' => $p['szoba_min'], 'compare' => '>=', 'type' => 'NUMERIC' );
 	}
-	if ( $p['csok'] ) {
-		$mq[] = array( 'key' => '_et_csok', 'value' => '1' );
-	}
 	if ( $hide_closed ) {
 		$mq[] = array(
 			'relation' => 'OR',
@@ -61,6 +61,18 @@ function eterna_build_meta_query( $p, $hide_closed = true ) {
 		);
 	}
 	return $mq;
+}
+
+/** tax_query a címke-szűrőkből (mindegyik kiválasztott címkének teljesülnie kell). */
+function eterna_build_tax_query( $p ) {
+	if ( empty( $p['cimke'] ) || ! is_array( $p['cimke'] ) ) {
+		return array();
+	}
+	$tq = array( 'relation' => 'AND' );
+	foreach ( $p['cimke'] as $slug ) {
+		$tq[] = array( 'taxonomy' => ETERNA_TAX, 'field' => 'slug', 'terms' => $slug );
+	}
+	return $tq;
 }
 
 /** Rendezés beállítása egy lekérdezésen. */
@@ -91,6 +103,7 @@ add_action( 'pre_get_posts', function ( $q ) {
 	if ( $q->is_post_type_archive( ETERNA_PT ) ) {
 		$p = eterna_search_params();
 		$q->set( 'meta_query', eterna_build_meta_query( $p ) );
+		$q->set( 'tax_query', eterna_build_tax_query( $p ) );
 		$q->set( 'posts_per_page', 12 );
 		if ( $p['q'] ) {
 			$q->set( 's', $p['q'] );
@@ -112,6 +125,7 @@ function eterna_map_points_for_current_search() {
 		'posts_per_page' => 500,
 		'fields'         => 'ids',
 		'meta_query'     => eterna_build_meta_query( $p ), // phpcs:ignore
+		'tax_query'      => eterna_build_tax_query( $p ), // phpcs:ignore
 		'no_found_rows'  => true,
 	);
 	if ( $p['q'] ) {
@@ -152,6 +166,7 @@ function eterna_featured_ids( $count = 6, $only_featured = true, $ugylet = '' ) 
 	$p          = array_map( function () {
 		return '';
 	}, $p );
+	$p['cimke'] = array();
 	$p['ugylet'] = $ugylet;
 	$mq          = eterna_build_meta_query( $p );
 	if ( $only_featured ) {

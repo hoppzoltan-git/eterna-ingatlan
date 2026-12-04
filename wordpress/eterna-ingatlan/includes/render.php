@@ -67,7 +67,7 @@ function eterna_card( $id ) {
 	$ugylet = eterna_get( $id, 'ugylet' );
 	ob_start();
 	?>
-	<article class="et-card" data-ugylet="<?php echo esc_attr( $ugylet ); ?>" data-tipus="<?php echo esc_attr( eterna_get( $id, 'tipus' ) ); ?>" data-telepules="<?php echo esc_attr( eterna_get( $id, 'telepules' ) ); ?>" data-megye="<?php echo esc_attr( eterna_get( $id, 'megye' ) ); ?>" data-ar="<?php echo esc_attr( (float) eterna_get( $id, 'ar' ) ); ?>" data-terulet="<?php echo esc_attr( (float) eterna_get( $id, 'alapterulet' ) ); ?>" data-szoba="<?php echo esc_attr( (float) eterna_get( $id, 'szobak' ) ); ?>" data-csok="<?php echo esc_attr( eterna_get( $id, 'csok' ) ? '1' : '' ); ?>">
+	<article class="et-card" data-ugylet="<?php echo esc_attr( $ugylet ); ?>" data-tipus="<?php echo esc_attr( eterna_get( $id, 'tipus' ) ); ?>" data-telepules="<?php echo esc_attr( eterna_get( $id, 'telepules' ) ); ?>" data-megye="<?php echo esc_attr( eterna_get( $id, 'megye' ) ); ?>" data-ar="<?php echo esc_attr( (float) eterna_get( $id, 'ar' ) ); ?>" data-terulet="<?php echo esc_attr( (float) eterna_get( $id, 'alapterulet' ) ); ?>" data-szoba="<?php echo esc_attr( (float) eterna_get( $id, 'szobak' ) ); ?>" data-cimkek="<?php echo esc_attr( implode( ' ', wp_list_pluck( eterna_property_tags( $id ), 'slug' ) ) ); ?>">
 		<a class="et-card-img" href="<?php echo esc_url( $url ); ?>">
 			<?php
 			if ( $imgs ) {
@@ -83,9 +83,7 @@ function eterna_card( $id ) {
 				<?php if ( $st && 'aktiv' !== $st ) : ?>
 					<span class="et-tag et-tag-status"><?php echo esc_html( eterna_option_label( 'statusz', $st ) ); ?></span>
 				<?php endif; ?>
-				<?php if ( eterna_get( $id, 'csok' ) ) : ?>
-					<span class="et-tag et-tag-csok">CSOK</span>
-				<?php endif; ?>
+				<?php echo eterna_tag_badges( $id ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			</span>
 			<?php if ( count( $imgs ) > 1 ) : ?>
 				<span class="et-photocount"><?php echo esc_html( count( $imgs ) ); ?> 📷</span>
@@ -217,7 +215,9 @@ function eterna_search_form( $style = 'hero' ) {
 			<?php if ( 'side' === $style ) : ?>
 				<div class="et-sf"><label for="<?php echo esc_attr( $fid ); ?>q"><?php eterna_e( 'Kulcsszó', 'Keyword' ); ?></label><input type="text" name="q" id="<?php echo esc_attr( $fid ); ?>q" value="<?php echo esc_attr( $p['q'] ); ?>" placeholder="<?php eterna_e( 'pl. erkély, ET-0012', 'e.g. balcony' ); ?>"></div>
 			<?php endif; ?>
-			<div class="et-sf et-sf-check"><label><input type="checkbox" name="csok" value="1"<?php checked( $p['csok'], 1 ); ?>> <?php eterna_e( 'CSOK Plusz / Otthon Start', 'State subsidy eligible' ); ?></label></div>
+			<?php foreach ( eterna_filter_tags() as $ft ) : $ftd = eterna_tag_data( $ft ); ?>
+				<div class="et-sf et-sf-check"><label><input type="checkbox" name="cimke[]" value="<?php echo esc_attr( $ft->slug ); ?>"<?php checked( in_array( $ft->slug, $p['cimke'], true ) ); ?>> <?php echo esc_html( $ftd['name'] ); ?></label></div>
+			<?php endforeach; ?>
 			<div class="et-sf et-sf-submit"><button type="submit" class="et-btn et-btn-primary"><?php eterna_e( 'Keresés', 'Search' ); ?></button></div>
 		</div>
 	</form>

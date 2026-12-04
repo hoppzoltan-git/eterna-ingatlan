@@ -39,9 +39,7 @@ while ( have_posts() ) :
 					<?php if ( eterna_get( $id, 'tipus' ) ) : ?>
 						<span class="et-tag et-tag-type"><?php echo esc_html( eterna_option_label( 'tipus', eterna_get( $id, 'tipus' ) ) ); ?></span>
 					<?php endif; ?>
-					<?php if ( eterna_get( $id, 'csok' ) ) : ?>
-						<span class="et-tag et-tag-csok"><?php eterna_e( 'CSOK Plusz / Otthon Start', 'Subsidy eligible' ); ?></span>
-					<?php endif; ?>
+					<?php echo eterna_tag_badges( $id ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				</div>
 				<h1><?php echo esc_html( eterna_title( $id ) ); ?></h1>
 				<p class="et-single-loc"><?php echo esc_html( eterna_location( $id, true ) ); ?></p>
@@ -132,7 +130,7 @@ while ( have_posts() ) :
 					<h2><?php eterna_e( 'Részletes adatok', 'Details' ); ?></h2>
 					<dl class="et-details">
 						<?php
-						$skip = array( 'ar', 'lat', 'lng', 'cim', 'cim_lathato', 'cim_en', 'leiras_en', 'kiemelt', 'statusz', 'megye', 'kerulet', 'telepules', 'csok' );
+						$skip = array( 'ar', 'lat', 'lng', 'cim', 'cim_lathato', 'cim_en', 'leiras_en', 'kiemelt', 'statusz', 'megye', 'kerulet', 'telepules' );
 						foreach ( eterna_fields() as $k => $f ) {
 							if ( in_array( $k, $skip, true ) ) {
 								continue;

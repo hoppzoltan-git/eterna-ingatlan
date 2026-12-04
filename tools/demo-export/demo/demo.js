@@ -22,7 +22,11 @@
 			new FormData( f ).forEach( function ( v, k ) {
 				v = String( v ).replace( /[\s ]/g, k.indexOf( 'ar_' ) === 0 ? '' : ' ' ).trim();
 				if ( v && k !== 'lang' ) {
-					p.set( k, v );
+					if ( k === 'cimke[]' ) {
+						p.append( k, v );
+					} else {
+						p.set( k, v );
+					}
 				}
 			} );
 			var target = ( f.getAttribute( 'action' ) || '' ).split( '#' )[ 0 ];
@@ -56,7 +60,12 @@
 				if ( ! el ) {
 					return;
 				}
-				if ( el.type === 'radio' ) {
+				if ( k === 'cimke[]' ) {
+					var cb = form.querySelector( '[name="cimke[]"][value="' + v + '"]' );
+					if ( cb ) {
+						cb.checked = true;
+					}
+				} else if ( el.type === 'radio' ) {
 					var r = form.querySelector( '[name="' + k + '"][value="' + v + '"]' );
 					if ( r ) {
 						r.checked = true;
@@ -81,7 +90,10 @@
 			if ( p.get( 'ter_min' ) && num( d.terulet ) < num( p.get( 'ter_min' ) ) ) ok = false;
 			if ( p.get( 'ter_max' ) && num( d.terulet ) > num( p.get( 'ter_max' ) ) ) ok = false;
 			if ( p.get( 'szoba_min' ) && num( d.szoba ) < num( p.get( 'szoba_min' ) ) ) ok = false;
-			if ( p.get( 'csok' ) && d.csok !== '1' ) ok = false;
+			var tags = ( d.cimkek || '' ).split( ' ' );
+			p.getAll( 'cimke[]' ).forEach( function ( t ) {
+				if ( tags.indexOf( t ) === -1 ) ok = false;
+			} );
 			if ( q && c.textContent.toLowerCase().indexOf( q ) === -1 ) ok = false;
 			c.style.display = ok ? '' : 'none';
 			if ( ok ) {

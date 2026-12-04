@@ -143,7 +143,6 @@ function eterna_fields() {
 		'ar'          => array( 'group' => 'alap', 'type' => 'number', 'label' => 'Ár (Ft)', 'en' => 'Price (HUF)', 'help' => 'Csak számot írj, szóköz és „Ft” nélkül. Kiadó ingatlannál a havi bérleti díjat. Példa: 45900000', 'required' => true ),
 		'statusz'     => array( 'group' => 'alap', 'type' => 'select', 'label' => 'Állapot a hirdetésben', 'en' => 'Status', 'help' => 'Ha eladtad vagy kiadtad, állítsd át – a kereső ezután már nem mutatja.', 'default' => 'aktiv' ),
 		'kiemelt'     => array( 'group' => 'alap', 'type' => 'checkbox', 'label' => 'Kiemelt ingatlan', 'en' => 'Featured', 'help' => 'A kiemelt ingatlanok a főoldalon is megjelennek.' ),
-		'csok'        => array( 'group' => 'alap', 'type' => 'checkbox', 'label' => 'CSOK Plusz / Otthon Start igényelhető', 'en' => 'Eligible for state housing subsidy' ),
 		// Elhelyezkedés.
 		'megye'       => array( 'group' => 'hely', 'type' => 'select', 'label' => 'Megye', 'en' => 'County', 'required' => true ),
 		'telepules'   => array( 'group' => 'hely', 'type' => 'text', 'label' => 'Település', 'en' => 'Town', 'help' => 'Pl. Pécs. Kezdd el írni, és a korábban használt településeket felajánlja.', 'required' => true ),

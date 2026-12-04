@@ -133,6 +133,9 @@ function eterna_data_box( $post ) {
 			}
 			echo '</div>';
 		}
+		if ( 'alap' === $gkey && function_exists( 'eterna_tag_picker' ) ) {
+			eterna_tag_picker( $post );
+		}
 		echo '</div>';
 
 		if ( 'hely' === $gkey ) {
