@@ -8,41 +8,121 @@
 			"defaultPalette": false,
 			"defaultGradients": false,
 			"palette": [
-				{ "slug": "et-blue", "name": "Eterna kék", "color": "#01b1d7" },
-				{ "slug": "et-dark", "name": "Sötétkék", "color": "#0b2a3a" },
-				{ "slug": "et-light", "name": "Világos háttér", "color": "#f4f8fa" },
-				{ "slug": "white", "name": "Fehér", "color": "#ffffff" },
-				{ "slug": "et-text", "name": "Szöveg", "color": "#24323d" },
-				{ "slug": "et-orange", "name": "Narancs", "color": "#f39c12" }
+				{
+					"slug": "et-blue",
+					"name": "Eterna kék",
+					"color": "#01b1d7"
+				},
+				{
+					"slug": "et-blue-strong",
+					"name": "Eterna kék (sötétebb, szöveghez)",
+					"color": "#007893"
+				},
+				{
+					"slug": "et-dark",
+					"name": "Sötétkék",
+					"color": "#0b2a3a"
+				},
+				{
+					"slug": "et-light",
+					"name": "Világos háttér",
+					"color": "#f4f8fa"
+				},
+				{
+					"slug": "white",
+					"name": "Fehér",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "et-text",
+					"name": "Szöveg",
+					"color": "#24323d"
+				},
+				{
+					"slug": "et-orange",
+					"name": "Narancs",
+					"color": "#f39c12"
+				}
 			],
 			"gradients": [
-				{ "slug": "et-hero", "name": "Eterna sötét", "gradient": "linear-gradient(135deg,#0b2a3a 0%,#0e4a63 60%,#01b1d7 140%)" }
+				{
+					"slug": "et-hero",
+					"name": "Eterna sötét",
+					"gradient": "linear-gradient(135deg,#0b2a3a 0%,#0e4a63 60%,#01b1d7 140%)"
+				}
 			]
 		},
-		"layout": { "contentSize": "820px", "wideSize": "1200px" },
+		"layout": {
+			"contentSize": "820px",
+			"wideSize": "1200px"
+		},
 		"typography": {
 			"fontFamilies": [
-				{ "slug": "montserrat", "name": "Montserrat", "fontFamily": "Montserrat, system-ui, sans-serif" }
+				{
+					"slug": "montserrat",
+					"name": "Montserrat",
+					"fontFamily": "Montserrat, system-ui, sans-serif"
+				}
 			],
 			"fontSizes": [
-				{ "slug": "small", "name": "Kicsi", "size": "0.9rem" },
-				{ "slug": "medium", "name": "Normál", "size": "1.05rem" },
-				{ "slug": "large", "name": "Nagy", "size": "1.35rem" },
-				{ "slug": "x-large", "name": "Nagyon nagy", "size": "2rem" },
-				{ "slug": "huge", "name": "Óriási", "size": "clamp(2rem, 4.5vw, 3.2rem)" }
+				{
+					"slug": "small",
+					"name": "Kicsi",
+					"size": "0.9rem"
+				},
+				{
+					"slug": "medium",
+					"name": "Normál",
+					"size": "1.05rem"
+				},
+				{
+					"slug": "large",
+					"name": "Nagy",
+					"size": "1.35rem"
+				},
+				{
+					"slug": "x-large",
+					"name": "Nagyon nagy",
+					"size": "2rem"
+				},
+				{
+					"slug": "huge",
+					"name": "Óriási",
+					"size": "clamp(2rem, 4.5vw, 3.2rem)"
+				}
 			]
 		},
-		"spacing": { "units": [ "px", "rem", "%", "vh" ] }
+		"spacing": {
+			"units": [
+				"px",
+				"rem",
+				"%",
+				"vh"
+			]
+		}
 	},
 	"styles": {
-		"typography": { "fontFamily": "var(--wp--preset--font-family--montserrat)" },
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--montserrat)"
+		},
 		"elements": {
 			"button": {
-				"color": { "background": "var(--wp--preset--color--et-blue)", "text": "#ffffff" },
-				"border": { "radius": "999px" },
-				"typography": { "fontWeight": "600" }
+				"color": {
+					"background": "var(--wp--preset--color--et-blue-strong)",
+					"text": "#ffffff"
+				},
+				"border": {
+					"radius": "999px"
+				},
+				"typography": {
+					"fontWeight": "600"
+				}
 			},
-			"link": { "color": { "text": "#0094b5" } }
+			"link": {
+				"color": {
+					"text": "#007893"
+				}
+			}
 		}
 	}
 }

@@ -26,6 +26,7 @@ $view_url = function ( $v ) {
 </div></div>
 
 <div class="et-wrap et-section et-listing">
+	<?php eterna_edit_pill( current_user_can( 'edit_ingatlanok' ) ? admin_url( 'edit.php?post_type=ingatlan' ) : '', eterna_t( 'Ingatlanok kezelése', 'Manage properties' ), 'et-edit-inline et-edit-wide' ); ?>
 	<aside class="et-listing-side">
 		<details class="et-filter-toggle" open>
 			<summary><?php eterna_e( 'Szűrés', 'Filter' ); ?></summary>
@@ -67,6 +68,7 @@ $view_url = function ( $v ) {
 			$map = eterna_map( eterna_map_points_for_current_search(), 520 );
 			echo $map ? $map : '<p class="et-empty">' . esc_html( eterna_t( 'A találatok között nincs térképen megjelölt ingatlan.', 'None of the results are marked on the map.' ) ) . '</p>'; // phpcs:ignore
 		}
+		echo '<h2 class="et-sr">' . esc_html( eterna_t( 'Találatok', 'Results' ) ) . '</h2>';
 		$ids = wp_list_pluck( $wp_query->posts, 'ID' );
 		echo eterna_cards( $ids, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput
 		the_posts_pagination( array( 'prev_text' => '‹', 'next_text' => '›', 'mid_size' => 1 ) );

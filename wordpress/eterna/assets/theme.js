@@ -33,4 +33,21 @@
 			h.classList.toggle( 'is-scrolled', window.scrollY > 40 );
 		}, { passive: true } );
 	}
+	/* Vissza az oldal tetejére – finoman görgetve. */
+	var top = document.querySelector( '.et-totop' );
+	if ( top ) {
+		var reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		var toggle = function () {
+			top.classList.toggle( 'is-visible', window.scrollY > 600 );
+		};
+		window.addEventListener( 'scroll', toggle, { passive: true } );
+		toggle();
+		top.addEventListener( 'click', function () {
+			window.scrollTo( { top: 0, behavior: reduce ? 'auto' : 'smooth' } );
+			var skip = document.querySelector( '.et-logo a' );
+			if ( skip ) {
+				skip.focus( { preventScroll: true } );
+			}
+		} );
+	}
 }() );

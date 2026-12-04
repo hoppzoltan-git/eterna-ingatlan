@@ -20,6 +20,7 @@ while ( have_posts() ) :
 			<?php endif; ?>
 		</div></div>
 	<?php endif; ?>
+	<?php eterna_edit_pill( current_user_can( 'edit_post', get_the_ID() ) ? get_edit_post_link( get_the_ID() ) : '', $is_front ? eterna_t( 'Főoldal szerkesztése', 'Edit home page' ) : eterna_t( 'Oldal szerkesztése', 'Edit page' ), 'et-edit-inline et-edit-page' ); ?>
 	<article <?php post_class( 'et-content' . ( $is_front ? ' et-content-front' : '' ) ); ?>>
 		<?php if ( is_singular( 'post' ) && has_post_thumbnail() ) : ?>
 			<figure class="et-featured"><?php the_post_thumbnail( 'large' ); ?></figure>

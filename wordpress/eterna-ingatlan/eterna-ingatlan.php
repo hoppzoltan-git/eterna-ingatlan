@@ -30,6 +30,7 @@ require_once ETERNA_DIR . 'includes/inquiries.php';
 require_once ETERNA_DIR . 'includes/search.php';
 require_once ETERNA_DIR . 'includes/render.php';
 require_once ETERNA_DIR . 'includes/blocks.php';
+require_once ETERNA_DIR . 'includes/compat.php';
 
 register_activation_hook( __FILE__, 'eterna_activate' );
 function eterna_activate() {

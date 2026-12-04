@@ -15,6 +15,7 @@ while ( have_posts() ) :
 	$lng    = eterna_get( $id, 'lng' );
 	?>
 	<div class="et-wrap et-single">
+		<?php eterna_edit_pill( current_user_can( 'edit_post', $id ) ? get_edit_post_link( $id ) : '', eterna_t( 'Ingatlan szerkesztése', 'Edit property' ), 'et-edit-inline' ); ?>
 		<p class="et-back"><a href="<?php echo esc_url( eterna_url( get_post_type_archive_link( 'ingatlan' ) ) ); ?>">‹ <?php eterna_e( 'Vissza az ingatlanokhoz', 'Back to properties' ); ?></a></p>
 
 		<?php if ( in_array( $st, array( 'eladva', 'kiadva', 'foglalt' ), true ) ) : ?>
@@ -56,6 +57,7 @@ while ( have_posts() ) :
 				?>
 				<div class="et-single-actions">
 					<?php echo eterna_fav_button( $id, 'et-fav-inline' ); // phpcs:ignore ?>
+					<?php echo eterna_share_box( $id, eterna_txt( 'eterna_share_text' ) ); // phpcs:ignore ?>
 					<span class="et-ref"><?php eterna_e( 'Azonosító:', 'Ref.:' ); ?> <?php echo esc_html( eterna_ref( $id ) ); ?></span>
 				</div>
 			</div>
@@ -65,7 +67,16 @@ while ( have_posts() ) :
 			<div class="et-gallery-main et-gallery-n<?php echo esc_attr( min( 5, count( $imgs ) ) ); ?>">
 				<?php foreach ( array_slice( $imgs, 0, 5 ) as $i => $img ) : ?>
 					<a href="<?php echo esc_url( wp_get_attachment_image_url( $img, 'full' ) ); ?>" data-et-full="<?php echo esc_url( wp_get_attachment_image_url( $img, 'large' ) ); ?>" class="et-g-item et-g-<?php echo esc_attr( $i ); ?>">
-						<?php echo wp_get_attachment_image( $img, 0 === $i ? 'large' : 'medium_large', false, array( 'loading' => 0 === $i ? 'eager' : 'lazy' ) ); ?>
+						<?php
+						echo wp_get_attachment_image(
+							$img,
+							0 === $i ? 'large' : 'medium_large',
+							false,
+							0 === $i
+								? array( 'loading' => 'eager', 'fetchpriority' => 'high', 'sizes' => '(max-width: 640px) 100vw, (max-width: 1240px) 50vw, 610px', 'alt' => esc_attr( eterna_title( $id ) ) )
+								: array( 'loading' => 'lazy', 'sizes' => '(max-width: 640px) 50vw, 300px', 'alt' => esc_attr( eterna_title( $id ) . ' – ' . ( $i + 1 ) ) )
+						);
+						?>
 						<?php if ( 4 === $i && count( $imgs ) > 5 ) : ?>
 							<span class="et-g-more">+<?php echo esc_html( count( $imgs ) - 5 ); ?> <?php eterna_e( 'kép', 'photos' ); ?></span>
 						<?php endif; ?>
@@ -162,7 +173,7 @@ while ( have_posts() ) :
 
 			<aside class="et-single-side" id="kapcsolat">
 				<div class="et-box et-contact-box">
-					<h2><?php eterna_e( 'Érdekli az ingatlan?', 'Interested?' ); ?></h2>
+					<h2><?php echo esc_html( eterna_txt( 'eterna_contact_title' ) ); ?></h2>
 					<?php echo eterna_agent_card( $agent, true ); // phpcs:ignore ?>
 					<?php
 					$a = eterna_agent_data( $agent );
@@ -197,7 +208,7 @@ while ( have_posts() ) :
 		if ( $similar ) :
 			?>
 			<section class="et-similar">
-				<h2><?php eterna_e( 'Hasonló ingatlanok', 'Similar properties' ); ?></h2>
+				<h2><?php echo esc_html( eterna_txt( 'eterna_similar_title' ) ); ?></h2>
 				<?php echo eterna_cards( $similar, 3 ); // phpcs:ignore ?>
 			</section>
 		<?php endif; ?>

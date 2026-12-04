@@ -204,6 +204,10 @@ function eterna_dashboard_widget() {
 	}
 	$btn( admin_url( 'edit.php?post_type=et_erdeklodes' ), 'dashicons-email-alt', 'Érdeklődések', $inq ? $inq . ' új üzenet' : 'Weboldalról érkezett üzenetek' );
 	$btn( admin_url( 'profile.php' ), 'dashicons-id', 'Saját adatlapom', 'Fotó, telefonszám, bemutatkozás' );
+	if ( current_user_can( 'edit_theme_options' ) && function_exists( 'eterna_theme_fields' ) ) {
+		$btn( admin_url( 'admin.php?page=eterna-beallitasok' ), 'dashicons-admin-appearance', 'Weboldal beállításai', 'Telefon, logó, fejléc, lábléc, színek' );
+		$btn( admin_url( 'edit.php?post_type=page' ), 'dashicons-admin-page', 'Oldalak szerkesztése', 'Főoldal, Bemutatkozás, Kapcsolat…' );
+	}
 	$btn( home_url( '/' ), 'dashicons-external', 'Weboldal megnyitása', 'Így látják a látogatók' );
 	echo '</div></div>';
 }

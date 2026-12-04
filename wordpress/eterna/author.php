@@ -39,6 +39,7 @@ $a   = eterna_has_plugin() ? eterna_agent_data( $uid ) : null;
 </div></div>
 
 <div class="et-wrap et-section et-single-grid">
+	<?php eterna_edit_pill( current_user_can( 'edit_user', $uid ) ? ( get_current_user_id() === $uid ? admin_url( 'profile.php' ) : get_edit_user_link( $uid ) ) : '', eterna_t( 'Adatlap szerkesztése', 'Edit profile' ), 'et-edit-inline et-edit-wide' ); ?>
 	<div class="et-single-main">
 		<?php if ( $a && $a['bio'] ) : ?>
 			<section class="et-box"><h2><?php eterna_e( 'Bemutatkozás', 'About me' ); ?></h2><div class="et-desc"><?php echo wp_kses_post( wpautop( $a['bio'] ) ); ?></div></section>

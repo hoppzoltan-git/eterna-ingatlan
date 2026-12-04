@@ -39,8 +39,8 @@ function eterna_starter_blocks( $key, $en = false ) {
 <!-- /wp:group -->';
 
 		case 'cta':
-			return '<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"60px","bottom":"60px"}}},"backgroundColor":"et-blue","textColor":"white","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-white-color has-et-blue-background-color has-text-color has-background" style="padding-top:60px;padding-bottom:60px"><!-- wp:heading {"textAlign":"center","textColor":"white"} -->
+			return '<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"60px","bottom":"60px"}}},"backgroundColor":"et-blue-strong","textColor":"white","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-white-color has-et-blue-strong-background-color has-text-color has-background" style="padding-top:60px;padding-bottom:60px"><!-- wp:heading {"textAlign":"center","textColor":"white"} -->
 <h2 class="wp-block-heading has-text-align-center has-white-color has-text-color">' . $t( 'Szeretnéd gyorsan és biztonságosan eladni az ingatlanodat?', 'Would you like to sell your property quickly and safely?' ) . '</h2>
 <!-- /wp:heading -->
 
