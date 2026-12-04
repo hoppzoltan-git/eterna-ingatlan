@@ -193,6 +193,9 @@ add_action( 'admin_post_eterna_call_save', function () {
 			),
 			array( 'id' => $id )
 		);
+		if ( function_exists( 'eterna_call_log' ) ) {
+			eterna_call_log( $id, 'hivas', $st, $old ? $old->allapot : '', (bool) $note );
+		}
 		$msg = 'saved';
 	} else {
 		$wpdb->insert(
@@ -211,6 +214,9 @@ add_action( 'admin_post_eterna_call_save', function () {
 				'modositva'       => $now,
 			)
 		);
+		if ( function_exists( 'eterna_call_log' ) ) {
+			eterna_call_log( (int) $wpdb->insert_id, 'rogzites', $st, '', (bool) $note );
+		}
 		$msg = 'added';
 	}
 	wp_safe_redirect( add_query_arg( array( 'et_msg' => $msg, 's' => eterna_phone_format( $tel ) ), $back ) );

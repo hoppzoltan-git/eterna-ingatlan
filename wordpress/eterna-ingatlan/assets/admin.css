@@ -85,3 +85,66 @@
 .et-tag-checks { display: flex; flex-wrap: wrap; gap: 8px; }
 .et-tag-checks .et-check { padding: 8px 12px; }
 .et-tag-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; }
+
+/* Naptár */
+.et-cal-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 10px; }
+.et-cal-title { font-size: 18px; min-width: 180px; text-align: center; }
+.et-cal-filter { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.et-cal-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.et-cal { background: #fff; border: 1px solid #dcdcde; border-radius: 10px; overflow: hidden; max-width: 1400px; }
+.et-cal-head, .et-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.et-cal-head div { padding: 8px; font-weight: 600; background: #f6f7f7; border-bottom: 1px solid #dcdcde; text-align: center; }
+.et-cal-day { min-height: 110px; border-right: 1px solid #f0f0f1; border-bottom: 1px solid #f0f0f1; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.et-cal-empty { background: #fafafa; }
+.et-past { background: #fcfcfc; }
+.et-today { background: #f0fbfe; box-shadow: inset 0 0 0 2px #01b1d7; }
+.et-cal-num { display: flex; align-items: center; justify-content: space-between; font-weight: 600; color: #50575e; }
+.et-cal-wd { display: none; }
+.et-cal-add { visibility: hidden; text-decoration: none; width: 22px; height: 22px; border-radius: 50%; background: #007893; color: #fff !important; display: grid; place-items: center; font-weight: 700; line-height: 1; }
+.et-cal-day:hover .et-cal-add, .et-cal-add:focus { visibility: visible; }
+.et-ev { display: block; font-size: 12px; line-height: 1.3; padding: 3px 6px; border-radius: 5px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 3px solid; }
+.et-cal-legend .et-ev, .et-docs .et-ev { display: inline-block; }
+.et-ev-tervezett { background: #e6f7fb; color: #04506a; border-color: #01b1d7; }
+.et-ev-megtortent { background: #e7f6e9; color: #1e6b2a; border-color: #00a32a; }
+.et-ev-elmaradt { background: #fcf0d6; color: #7a5200; border-color: #dba617; }
+.et-ev-lemondva { background: #f0f0f1; color: #787c82; border-color: #a7aaad; text-decoration: line-through; }
+@media (max-width: 900px) {
+	.et-cal-head { display: none; }
+	.et-cal-grid { grid-template-columns: 1fr; }
+	.et-cal-empty { display: none; }
+	.et-cal-day { min-height: 0; }
+	.et-cal-wd { display: inline; margin-left: 6px; font-weight: 400; }
+	.et-cal-num span:first-child::after { content: "."; }
+	.et-cal-add { visibility: visible; }
+	.et-ev { white-space: normal; }
+	.et-cal-filter { margin-left: 0; }
+}
+
+/* Dokumentumok */
+.et-doc-type { border-top: 1px solid #e2e4e7; padding: 12px 0; }
+.et-doc-type:first-child { border-top: 0; }
+.et-doc-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.et-doc-head .button { margin-left: auto; }
+.et-docs { margin: 8px 0 0; }
+.et-doc { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px dashed #f0f0f1; margin: 0; }
+.et-doc .dashicons { color: #007893; }
+.et-doc-meta { color: #646970; font-size: 12px; }
+.et-doc-del { color: #b32d2e !important; margin-left: auto !important; }
+.et-badge-ok { background: #e7f6e9; color: #1e6b2a; }
+.et-badge-miss { background: #fbeaea; color: #8a1f1f; }
+.et-doc-status { font-weight: 600; color: #1e6b2a; }
+.et-nyil { background: #f6f7f7; padding: 12px; border-radius: 8px; }
+
+/* Statisztika */
+.et-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; max-width: 1100px; margin: 10px 0 4px; }
+.et-kpi { background: #fff; border: 1px solid #dcdcde; border-radius: 10px; padding: 14px 16px; }
+.et-kpi strong { display: block; font-size: 28px; line-height: 1.1; color: #0b2a3a; }
+.et-kpi span { color: #646970; }
+.et-stats-table .num { text-align: right; white-space: nowrap; }
+.et-bar { display: block; width: 140px; height: 10px; background: #f0f0f1; border-radius: 5px; overflow: hidden; }
+.et-bar span { display: block; height: 100%; background: #007893; }
+.et-daychart { display: flex; align-items: flex-end; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+.et-dc { display: flex; flex-direction: column; align-items: center; min-width: 30px; flex: 1; }
+.et-dc-bar { width: 70%; background: #007893; border-radius: 3px 3px 0 0; }
+.et-dc-n { font-size: 11px; color: #0b2a3a; font-weight: 600; min-height: 14px; }
+.et-dc-d { font-size: 10px; color: #646970; margin-top: 4px; white-space: nowrap; }

@@ -205,7 +205,18 @@ function eterna_dashboard_widget() {
 	if ( current_user_can( 'eterna_hivolista' ) ) {
 		$btn( admin_url( 'admin.php?page=eterna-hivolista' ), 'dashicons-phone', 'Hívólista', $calls ? $calls . ' visszahívás mára' : 'Telefonszám keresése, rögzítése' );
 	}
+	if ( current_user_can( 'eterna_naptar' ) && function_exists( 'eterna_viewings_today_count' ) ) {
+		$today = eterna_viewings_today_count( current_user_can( 'edit_others_ingatlanok' ) ? 0 : $user->ID );
+		$btn( admin_url( 'admin.php?page=eterna-naptar' ), 'dashicons-calendar-alt', 'Megtekintések', $today ? $today . ' megtekintés ma' : 'Közös naptár' );
+	}
+	if ( current_user_can( 'eterna_dokumentumok' ) && function_exists( 'eterna_docs_missing_count' ) ) {
+		$miss = eterna_docs_missing_count();
+		$btn( admin_url( 'admin.php?page=eterna-dokumentumok' . ( $miss ? '&hianyzo=1' : '' ) ), 'dashicons-portfolio', 'Dokumentumok', $miss ? $miss . ' ingatlannál hiányzik a szerződés' : 'Minden szerződés megvan' );
+	}
 	$btn( admin_url( 'edit.php?post_type=et_erdeklodes' ), 'dashicons-email-alt', 'Érdeklődések', $inq ? $inq . ' új üzenet' : 'Weboldalról érkezett üzenetek' );
+	if ( current_user_can( 'eterna_statisztika' ) ) {
+		$btn( admin_url( 'admin.php?page=eterna-statisztika' ), 'dashicons-chart-bar', 'Statisztika', 'Ki mennyit hívott' );
+	}
 	$btn( admin_url( 'profile.php' ), 'dashicons-id', 'Saját adatlapom', 'Fotó, telefonszám, bemutatkozás' );
 	if ( current_user_can( 'edit_theme_options' ) && function_exists( 'eterna_theme_fields' ) ) {
 		$btn( admin_url( 'admin.php?page=eterna-beallitasok' ), 'dashicons-admin-appearance', 'Weboldal beállításai', 'Telefon, logó, fejléc, lábléc, színek' );

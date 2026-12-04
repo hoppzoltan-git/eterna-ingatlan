@@ -18,6 +18,8 @@ function eterna_add_roles() {
 		'delete_published_ingatlanok' => true,
 		'eterna_hivolista'            => true,
 		'eterna_erdeklodes'           => true,
+		'eterna_naptar'               => true,
+		'eterna_dokumentumok'         => true,
 	);
 	remove_role( 'ingatlanos' );
 	add_role( 'ingatlanos', 'Ingatlanos', $own );
@@ -31,6 +33,7 @@ function eterna_add_roles() {
 			'edit_private_ingatlanok'  => true,
 			'delete_private_ingatlanok' => true,
 			'eterna_hivolista_admin'   => true,
+			'eterna_statisztika'       => true,
 		)
 	);
 	foreach ( array( 'administrator', 'editor' ) as $r ) {
